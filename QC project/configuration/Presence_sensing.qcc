@@ -1,0 +1,147 @@
+{
+  "version": 3,
+  "id": "314d460d-ddc3-41f2-9a9a-b29f24be7215",
+  "board": {
+    "id": "6f5d5efa-30b0-4e8d-98a1-d478b1cfac47",
+    "family": "RA",
+    "mcuKit": "ra6e2",
+    "boardType": "BGK-RA6E2",
+    "imageSize": {
+      "width": 216,
+      "height": 350
+    },
+    "boardDimensions": {
+      "realWidth": 53,
+      "pixelWidth": 211,
+      "realHeight": 85,
+      "pixelHeight": 338
+    },
+    "connectionPoints": [
+      {
+        "connectionId": "pmod2",
+        "nodeInterface": "pmod",
+        "orientation": "top",
+        "connectionPoint": {
+          "x": 32,
+          "y": 1
+        },
+        "connectionPointUnit": "pixel"
+      },
+      {
+        "connectionId": "pmod1",
+        "nodeInterface": "pmod",
+        "orientation": "top",
+        "connectionPoint": {
+          "x": 183,
+          "y": 1
+        },
+        "connectionPointUnit": "pixel"
+      },
+      {
+        "connectionId": "arduino",
+        "nodeInterface": "arduino",
+        "orientation": "top",
+        "connectionPoint": {
+          "x": 108,
+          "y": 112
+        },
+        "connectionPointUnit": "pixel"
+      },
+      {
+        "connectionId": "gpio1",
+        "nodeInterface": "gpio",
+        "orientation": "left",
+        "connectionPoint": {
+          "x": 15,
+          "y": 160
+        },
+        "connectionPointUnit": "pixel"
+      },
+      {
+        "connectionId": "gpio2",
+        "nodeInterface": "gpio",
+        "orientation": "right",
+        "connectionPoint": {
+          "x": 199,
+          "y": 160
+        },
+        "connectionPointUnit": "pixel"
+      }
+    ],
+    "position": {
+      "x": 562.25,
+      "y": 166
+    },
+    "connectivityModule": {
+      "id": "2d726022-b8c1-4367-b8d1-6dab14eb0ac3",
+      "connectionId": "pmod2",
+      "peripheralType": "DA14531",
+      "imageSize": {
+        "width": 1115,
+        "height": 426
+      },
+      "boardDimensions": {
+        "realWidth": 35,
+        "pixelWidth": 722,
+        "realHeight": 20,
+        "pixelHeight": 416
+      },
+      "dockingPoints": [
+        {
+          "orientation": "right",
+          "dockingPoint": {
+            "x": 858,
+            "y": 209
+          },
+          "dockingPointUnit": "pixel"
+        }
+      ]
+    },
+    "application": {
+      "osId": "freertos",
+      "applicationId": "custom_profile",
+      "categoryId": "wearablesPersonalHealthcare"
+    },
+    "pluginSensors": [
+      {
+        "id": "b1e92094-1db6-4f83-b29d-3b5439e372d9",
+        "connectionId": "pmod1",
+        "peripheralType": "HS4001",
+        "imageSize": {
+          "width": 603,
+          "height": 299
+        },
+        "boardDimensions": {
+          "realWidth": 35,
+          "pixelWidth": 533,
+          "realHeight": 20,
+          "pixelHeight": 299
+        },
+        "dockingPoints": [
+          {
+            "orientation": "right",
+            "dockingPoint": {
+              "x": 603,
+              "y": 150
+            },
+            "dockingPointUnit": "pixel",
+            "daisyChain": [
+              {
+                "nodeInterface": "pmod",
+                "point": {
+                  "x": 0,
+                  "y": 150
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "application": {
+    "osId": "freertos",
+    "applicationId": "custom_profile",
+    "categoryId": "wearablesPersonalHealthcare"
+  }
+}

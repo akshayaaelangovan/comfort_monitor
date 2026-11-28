@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Comfort System Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bezel:#12151A;
+    --panel:#1B2027;
+    --panel-alt:#20262E;
+    --line:#2B323B;
+    --text:#E7EAE4;
+    --text-dim:#8B938C;
+    --text-faint:#5B635D;
+    --safe:#6EE7A8;
+    --safe-dim:#2A4A3B;
+    --risky:#F5A623;
+    --risky-dim:#4A3A1A;
+    --steel:#5A7A92;
+    --font-sans:'Space Grotesk',system-ui,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bezel);
+    color:var(--text);
+    font-family:var(--font-sans);
+    padding:32px 20px;
+    min-height:100vh;
+  }
+  .frame{
+    max-width:920px;
+    margin:0 auto;
+  }
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:24px;
+  }
+  .topbar h1{
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:0.2px;
+  }
+  .topbar .sub{
+    font-size:12px;
+    color:var(--text-dim);
+    font-family:var(--font-mono);
+  }
+  .conn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    font-family:var(--font-mono);
+    color:var(--text-dim);
+  }
+  .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--safe);
+    box-shadow:0 0 6px var(--safe);
+  }
+
+  .readouts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-bottom:1px;
+  }
+  .readout{
+    background:var(--panel);
+    padding:22px 24px;
+  }
+  .readout .label{
+    font-size:11px;
+    color:var(--text-dim);
+    font-family:var(--font-mono);
+    margin-bottom:10px;
+  }
+  .readout .value{
+    font-family:var(--font-mono);
+    font-size:44px;
+    font-weight:500;
+    line-height:1;
+    color:var(--text);
+  }
+  .readout .value .unit{
+    font-size:20px;
+    color:var(--text-dim);
+    margin-left:4px;
+  }
+
+  .status-strip{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-top:none;
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+  }
+  .badge{
+    font-family:var(--font-mono);
+    font-size:12px;
+    font-weight:500;
+    padding:5px 12px;
+    border-radius:3px;
+    letter-spacing:0.4px;
+  }
+  .badge.safe{background:var(--safe-dim);color:var(--safe);}
+  .badge.risky{background:var(--risky-dim);color:var(--risky);}
+  .sustain-wrap{
+    flex:1;
+    margin:0 20px;
+  }
+  .sustain-label{
+    font-size:11px;
+    color:var(--text-dim);
+    font-family:var(--font-mono);
+    margin-bottom:6px;
+  }
+  .sustain-bar{
+    height:4px;
+    background:var(--panel-alt);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .sustain-fill{
+    height:100%;
+    background:var(--steel);
+    width:0%;
+  }
+  .fan-state{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-dim);
+    text-align:right;
+  }
+  .fan-state .on{color:var(--safe);}
+  .fan-state .off{color:var(--text-faint);}
+
+  .pipeline{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:26px 24px 20px;
+    margin-bottom:20px;
+  }
+  .pipeline-label{
+    font-size:11px;
+    color:var(--text-dim);
+    font-family:var(--font-mono);
+    margin-bottom:18px;
+  }
+  .nodes{
+    display:flex;
+    align-items:center;
+  }
+  .node{
+    flex:1;
+    text-align:center;
+  }
+  .node .dot-node{
+    width:10px;height:10px;
+    border-radius:50%;
+    background:var(--panel-alt);
+    border:1px solid var(--line);
+    margin:0 auto 10px;
+    transition:background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .node .dot-node.active{
+    background:var(--safe);
+    border-color:var(--safe);
+    box-shadow:0 0 8px var(--safe);
+  }
+  .node .name{
+    font-size:12px;
+    font-family:var(--font-mono);
+    color:var(--text-dim);
+  }
+  .node .name.active{color:var(--text);}
+  .connector{
+    flex:0.6;
+    height:1px;
+    background:var(--line);
+    margin-top:-24px;
+  }
+
+  .log-panel{
+    background:#0E1013;
+    border:1px solid var(--line);
+    padding:16px 20px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    line-height:1.8;
+    height:160px;
+    overflow-y:auto;
+    color:var(--text-dim);
+  }
+  .log-panel .line{white-space:pre;}
+  .log-panel .flip{color:var(--risky);}
+  .log-panel .fire{color:var(--safe);}
+
+  .footnote{
+    font-size:11px;
+    color:var(--text-faint);
+    font-family:var(--font-mono);
+    text-align:center;
+    margin-top:16px;
+  }
+
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <div class="topbar">
+    <div>
+      <h1>Comfort System Monitor</h1>
+      <div class="sub">RA6E2 &middot; ESP32 &middot; relay-driven fan</div>
+    </div>
+    <div class="conn"><span class="dot" id="connDot"></span><span id="connText">connected</span></div>
+  </div>
+
+  <div class="readouts">
+    <div class="readout">
+      <div class="label">temperature</div>
+      <div class="value"><span id="tempVal">--</span><span class="unit">&deg;C</span></div>
+    </div>
+    <div class="readout">
+      <div class="label">humidity</div>
+      <div class="value"><span id="humVal">--</span><span class="unit">%</span></div>
+    </div>
+  </div>
+
+  <div class="status-strip">
+    <span class="badge safe" id="condBadge">safe</span>
+    <div class="sustain-wrap">
+      <div class="sustain-label" id="sustainLabel">holding safe</div>
+      <div class="sustain-bar"><div class="sustain-fill" id="sustainFill"></div></div>
+    </div>
+    <div class="fan-state">fan <span class="off" id="fanState">off</span></div>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipeline-label">signal path</div>
+    <div class="nodes">
+      <div class="node"><div class="dot-node active" id="n0"></div><div class="name active">RA6E2</div></div>
+      <div class="connector"></div>
+      <div class="node"><div class="dot-node" id="n1"></div><div class="name">BLE</div></div>
+      <div class="connector"></div>
+      <div class="node"><div class="dot-node active" id="n2"></div><div class="name active">ESP32</div></div>
+      <div class="connector"></div>
+      <div class="node"><div class="dot-node" id="n3"></div><div class="name">relay</div></div>
+      <div class="connector"></div>
+      <div class="node"><div class="dot-node" id="n4"></div><div class="name">fan</div></div>
+    </div>
+  </div>
+
+  <div class="log-panel" id="logPanel"></div>
+
+  <div class="footnote">simulated telemetry &mdash; runs the same threshold and sustain logic as the firmware</div>
+
+</div>
+
+<script>
+const TEMP_THRESHOLD = 28.0;
+const HUMIDITY_THRESHOLD = 60.0;
+const SUSTAIN_MS = 8000;
+
+let temp = 26.5;
+let hum = 48.0;
+let conditionIsRisky = false;
+let trackingRisky = false;
+let riskyStart = Date.now();
+let fanOn = false;
+let drift = 0;
+
+const tempVal = document.getElementById('tempVal');
+const humVal = document.getElementById('humVal');
+const condBadge = document.getElementById('condBadge');
+const sustainLabel = document.getElementById('sustainLabel');
+const sustainFill = document.getElementById('sustainFill');
+const fanState = document.getElementById('fanState');
+const logPanel = document.getElementById('logPanel');
+const nodes = [document.getElementById('n1'), document.getElementById('n3'), document.getElementById('n4')];
+
+function log(msg, cls){
+  const div = document.createElement('div');
+  div.className = 'line' + (cls ? ' ' + cls : '');
+  const t = new Date().toLocaleTimeString('en-GB', {hour12:false});
+  div.textContent = '[' + t + '] ' + msg;
+  logPanel.appendChild(div);
+  logPanel.scrollTop = logPanel.scrollHeight;
+  while(logPanel.children.length > 40){ logPanel.removeChild(logPanel.firstChild); }
+}
+
+function pulse(el){
+  el.classList.add('active');
+  setTimeout(()=>el.classList.remove('active'), 400);
+}
+
+function tick(){
+  drift += (Math.random()-0.5)*1.2;
+  drift = Math.max(-3, Math.min(8, drift));
+  temp = 26.0 + drift*0.5 + Math.sin(Date.now()/9000)*1.5;
+  hum = 45 + drift*4 + Math.cos(Date.now()/7000)*6;
+  temp = Math.max(20, Math.min(34, temp));
+  hum = Math.max(30, Math.min(80, hum));
+
+  tempVal.textContent = temp.toFixed(1);
+  humVal.textContent = hum.toFixed(1);
+
+  const nowRisky = temp >= TEMP_THRESHOLD && hum >= HUMIDITY_THRESHOLD;
+
+  if(nowRisky !== conditionIsRisky){
+    conditionIsRisky = nowRisky;
+    trackingRisky = nowRisky;
+    riskyStart = Date.now();
+    log('condition flipped to ' + (nowRisky ? 'RISKY' : 'SAFE') + ', sustain timer started', nowRisky ? 'flip' : null);
+  }
+
+  const elapsed = Date.now() - riskyStart;
+  const pct = Math.min(100, (elapsed / SUSTAIN_MS) * 100);
+  sustainFill.style.width = pct + '%';
+  sustainLabel.textContent = (trackingRisky ? 'holding risky' : 'holding safe') + ' ' + Math.floor(elapsed/1000) + 's / ' + (SUSTAIN_MS/1000) + 's';
+
+  if(trackingRisky && !fanOn && elapsed >= SUSTAIN_MS){
+    fanOn = true;
+    log('sustained risky conditions met, fan ON', 'fire');
+    pulse(nodes[0]); setTimeout(()=>pulse(nodes[1]),150); setTimeout(()=>pulse(nodes[2]),300);
+  } else if(!trackingRisky && fanOn && elapsed >= SUSTAIN_MS){
+    fanOn = false;
+    log('sustained safe conditions met, fan OFF');
+  }
+
+  condBadge.textContent = nowRisky ? 'risky' : 'safe';
+  condBadge.className = 'badge ' + (nowRisky ? 'risky' : 'safe');
+  fanState.textContent = fanOn ? 'on' : 'off';
+  fanState.className = fanOn ? 'on' : 'off';
+}
+
+log('connected to RA6E2 (48:23:35:58:58:fa)');
+log('subscribed, requesting sensor values every 3s');
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "boardType": "BGK-RA6E2",
+  "application": {
+    "osId": "freertos",
+    "applicationId": "custom_profile",
+    "categoryId": "wearablesPersonalHealthcare"
+  },
+  "connectivityType": {
+    "peripheralType": "DA14531",
+    "connectionId": "pmod2"
+  },
+  "pluginSensorTypes": [
+    {
+      "peripheralType": "HS4001",
+      "connectionId": "pmod1"
+    }
+  ],
+  "pluginCameraTypes": []
+}
